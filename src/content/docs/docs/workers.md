@@ -48,7 +48,7 @@ A worker without its own engine uses the default engine: Settings → **Default 
 
 ## Model
 
-- The list comes from the engine. OpenCode and pi only list providers they have a key for, so add the key in **Env** first.
+- The list comes from the engine. OpenCode, pi and oi only list providers they have a key for, so add the key in **Env** first.
 - Each engine keeps its own model, so switching engines does not carry the model over.
 - Settings → **Models** sets a default model per engine for workers without their own, and the model Bee runs on.
 - If the engine args already set a model (`--model` or `-m`), the engine args win.

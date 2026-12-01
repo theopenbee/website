@@ -13,6 +13,7 @@ description: 引擎、聊天渠道和员工头像，在应用里或命令行中�
 | 引擎 | `codex` | Codex |
 | 引擎 | `pi` | pi |
 | 引擎 | `opencode` | OpenCode |
+| 引擎 | `oi` | oi |
 | 渠道 | `feishu` | 飞书 / Lark |
 | 渠道 | `dingtalk` | 钉钉 |
 | 渠道 | `wecom` | 企业微信 |
