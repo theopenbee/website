@@ -32,6 +32,7 @@ The desktop app and the web console show each step a worker or the Bee took: its
 | Failed or cancelled | **View process** on the notice |
 
 - Needs engine plugins 0.3.0 or later (Claude Code, Codex, pi, OpenCode); every oi plugin has it. Older plugins show a hint to update them in **Settings → Plugins**.
+- The top of the panel shows the tokens the run used; hover it for input, output and cache. Needs engine plugins 0.4.0 or later (Claude Code, Codex, pi, OpenCode). Codex shows it once the run ends; oi doesn't show it yet.
 - Replies sent before you upgraded openbee have no link.
 - Changed files show the changed lines; Codex only shows the file name.
 
