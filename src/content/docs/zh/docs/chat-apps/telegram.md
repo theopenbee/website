@@ -19,5 +19,6 @@ description: 把 Telegram 机器人接入 OpenBee。
 | Bot Token | @BotFather 提供 |
 | 授权码 | 会自动生成一个随机码。每个人第一次使用前发送 `/auth <授权码>`。清空则任何人都能用。 |
 | 机器人名称 | 机器人的用户名 |
+| 旁听群消息 | 选填。记录群里没有 @机器人 的消息，交给 [watcher](/zh/docs/watching/) 处理。需要关闭隐私模式。 |
 
 回复是纯文本。插件支持 `HTTPS_PROXY` 代理。

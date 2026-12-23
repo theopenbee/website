@@ -19,5 +19,6 @@ Install **Telegram** from **Settings → Plugins → Marketplace**, fill in thes
 | Bot token | From @BotFather |
 | Auth code | Filled with a random code. Each person sends `/auth <code>` once before using the bot. Clear it to let anyone in. |
 | Bot name | The bot's username |
+| Observe group messages | Optional. Records group messages that don't @ the bot for a [watcher](/docs/watching/). Needs privacy mode off. |
 
 Replies are plain text. The plugin honours `HTTPS_PROXY`.

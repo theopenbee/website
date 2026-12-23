@@ -20,6 +20,7 @@ Install **Feishu / Lark** from **Settings → Plugins → Marketplace**, fill in
 | App ID, App Secret | From step 1 |
 | Open platform domain | `feishu` (default) or `lark` |
 | Bot name | The bot's exact display name |
+| Observe group messages | Optional. Records group messages that don't @ the bot for a [watcher](/docs/watching/). Needs the scope `im:message.group_msg`. |
 
 ## 3. Subscribe to messages
 

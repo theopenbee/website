@@ -19,5 +19,6 @@ Install **Discord** from **Settings → Plugins → Marketplace**, fill in these
 | --- | --- |
 | Bot token | From step 2 |
 | Allowed server IDs | Optional, one per line. DMs always work. |
+| Observe group messages | Optional. Records server messages that don't @ the bot for a [watcher](/docs/watching/). |
 
 Leave **Bot name** empty. Attachments over 10 MB reach Bee as their file name only.

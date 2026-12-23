@@ -48,7 +48,7 @@ export default defineConfig({
         {
           label: "Guides",
           translations: { "zh-CN": "使用指南" },
-          items: ["docs/workers", "docs/tasks", "docs/constraints", "docs/commands", "docs/chat-components"],
+          items: ["docs/workers", "docs/tasks", "docs/constraints", "docs/commands", "docs/chat-components", "docs/watching"],
         },
         {
           label: "Chat apps",

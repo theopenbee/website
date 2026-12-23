@@ -20,6 +20,7 @@ description: 把飞书或 Lark 自建应用接入 OpenBee。
 | App ID、App Secret | 第 1 步获取 |
 | 开放平台域名 | `feishu`（默认）或 `lark` |
 | 机器人名称 | 机器人的显示名称，必须完全一致 |
+| 旁听群消息 | 选填。记录群里没有 @机器人 的消息，交给 [watcher](/zh/docs/watching/) 处理。需要权限 `im:message.group_msg`。 |
 
 ## 3. 订阅消息
 

@@ -63,6 +63,7 @@ A worker can always message you. To let it read OpenBee data while it works, gra
 | Read Workers | Workers and their status |
 | Read Tasks | Tasks and their runs |
 | Read Messages | Message history |
+| Read Observed Messages | Group messages recorded for [watching](/docs/watching/) |
 
 New workers have none. Only Bee can create or change workers and tasks.
 
