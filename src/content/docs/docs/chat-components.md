@@ -3,7 +3,7 @@ title: Chat components
 description: Charts, checklists, forms and other components in worker and Bee replies.
 ---
 
-In the desktop app and the web console, workers and Bee can reply with components instead of plain text. Ask in your own words, for example "Show last week's signups as a chart" or "Give me a form for the trip details". They also use components on their own when one fits.
+In the desktop app, the web console and Lark / Feishu, workers and Bee can reply with components instead of plain text. Ask in your own words, for example "Show last week's signups as a chart" or "Give me a form for the trip details". They also use components on their own when one fits.
 
 | Component | Use |
 | --- | --- |
@@ -23,6 +23,11 @@ In the desktop app and the web console, workers and Bee can reply with component
 
 ## In chat apps
 
-Lark / Feishu, Telegram and the other chat apps get plain text instead: a chart becomes a list of values, a checklist a list with boxes, and a form a list of questions. Answer the form by replying with your answers.
+| Chat app | What you see |
+| --- | --- |
+| Lark / Feishu | Native cards. Tick checklists and submit forms in the card; only the person the card answers can. Needs openbee 1.0.20 and the Lark / Feishu plugin 0.3.0. |
+| Telegram and the others | Plain text: a chart becomes a list of values, a checklist a list with boxes, and a form a list of questions. Answer the form by replying with your answers. |
 
-**Copy message** copies the same plain text.
+A reply too big for one Lark / Feishu card, such as one with more than five charts, arrives as plain text.
+
+**Copy message** in the desktop app and the web console copies the plain text.
