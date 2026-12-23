@@ -180,6 +180,7 @@ Errors:
 ```
 
 - At least one of `content` and `media` is present. When both are present, the plugin decides how to deliver them (for example text first, then the file).
+- `content` is Markdown. [Chat components](/docs/chat-components/) arrive already turned into plain Markdown, so plugins never see `openbee-ui` blocks.
 - `chat_id` and `session_scope` are split from the session key by openbee, so the plugin never has to parse it.
 - `reply_to` is omitted when there is nothing to reply to. `reply_to.message_id` is the plugin's own `message_id` (without the channel prefix); `reply_to.raw` is the plugin's own `raw`, returned unchanged. If the channel id used to belong to a built-in channel, messages stored before the switch carry that channel's raw payload instead, without `message_id`.
 - `proactive: true` means openbee is starting the conversation (scheduled task results, notifications). The plugin should post to `chat_id` without quoting a message.
