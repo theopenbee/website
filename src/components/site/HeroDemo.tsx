@@ -161,6 +161,11 @@ export function HeroDemo({ copy }: { copy: HeroDemoCopy }) {
   const needle = query.trim().toLowerCase();
   const rows = [BEE, ...copy.workers.map(worker => worker.id).sort((a, b) => chats[b].rank - chats[a].rank)]
     .filter(id => !needle || (workers.get(id)?.name ?? copy.beeName).toLowerCase().includes(needle));
+  let visibleRows = rows;
+  if (!searching && !showAll) {
+    visibleRows = rows.slice(0, 6);
+    if (!visibleRows.includes(active)) visibleRows[visibleRows.length - 1] = active;
+  }
 
   function status(id: string) {
     if (id === BEE && phase) return "working";
@@ -197,7 +202,7 @@ export function HeroDemo({ copy }: { copy: HeroDemoCopy }) {
         </>}
       </div>
       <ul className={styles.list}>
-        {rows.slice(0, searching || showAll ? rows.length : 6).map((id, index) => {
+        {visibleRows.map((id, index) => {
           const worker = workers.get(id);
           const current = chats[id];
           return <li key={id} data-pinned={!searching && index < 3 || undefined}>

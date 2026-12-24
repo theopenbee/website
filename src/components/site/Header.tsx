@@ -138,7 +138,7 @@ export function Header({ locale, nav, products }: HeaderProps) {
         onPointerEnter={event => hoverProduct(event.pointerType, true)}
         onPointerLeave={event => hoverProduct(event.pointerType, false)}
         onBlur={event => {
-          if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setProductOpen(false);
+          if (!menuOpen && event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setProductOpen(false);
         }}
       >
         <button

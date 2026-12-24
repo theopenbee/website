@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { useState, type CSSProperties } from "react";
 import { Pause, Play, RotateCcw, UserRound } from "lucide-react";
 import type { SiteContent } from "@/i18n/content";
 import { AppAvatar } from "./AppAvatar";
@@ -16,6 +16,7 @@ const duration = 15000;
 const timestamp = (t: number) => `0:${String(Math.floor(t / 1000)).padStart(2, "0")}`;
 
 function Walkthrough({ how, integrations, brand }: Props) {
+  const [started, setStarted] = useState(false);
   const { stage, time, playing, ended, toggle, seek } = usePlayback(duration);
   const { sample, steps } = how;
   const scenes = [
@@ -27,7 +28,8 @@ function Walkthrough({ how, integrations, brand }: Props) {
   const current = scenes[scene];
   const progress = Math.min(1, (time % 4500) / 2200);
   const length = Math.ceil((current?.text.length ?? 0) * progress);
-  const label = ended ? integrations.watch : playing ? integrations.labels.pause : integrations.labels.play;
+  const label = !started || ended ? integrations.watch : playing ? integrations.labels.pause : integrations.labels.play;
+  const PlaybackIcon = ended ? RotateCcw : playing ? Pause : Play;
   return <div ref={stage} id="walkthrough" className={styles.film} data-reveal role="region" aria-label={integrations.watch}>
     <div className={styles.screen} key={time === 0 ? "poster" : scene}>
       {current && time > 0 ? <>
@@ -42,15 +44,22 @@ function Walkthrough({ how, integrations, brand }: Props) {
         <h3>{brand}</h3>
       </>}
     </div>
-    {time === 0 && !playing ? <button className={styles.cover} type="button" onClick={toggle}>
-      <span className="pill"><Play size={14} fill="currentColor" />{integrations.watch}</span>
-    </button> : <div className={styles.controls}>
-      <button type="button" aria-label={label} onClick={toggle}>
-        {ended ? <RotateCcw size={18} /> : playing ? <Pause size={18} /> : <Play size={18} />}
+    <div className={started ? styles.controls : undefined}>
+      <button
+        type="button"
+        className={started ? undefined : styles.cover}
+        aria-label={label}
+        onClick={() => { setStarted(true); toggle(); }}
+      >
+        {started ? <PlaybackIcon size={18} /> : <span className="pill">
+          <Play size={14} fill="currentColor" />{integrations.watch}
+        </span>}
       </button>
-      <input type="range" min="0" max={duration} step="50" value={time} onChange={event => seek(event.currentTarget.valueAsNumber)} aria-label={integrations.seek} aria-valuetext={timestamp(time)} />
-      <span>{timestamp(time)} / {timestamp(duration)}</span>
-    </div>}
+      {started && <>
+        <input type="range" min="0" max={duration} step="50" value={time} onChange={event => seek(event.currentTarget.valueAsNumber)} aria-label={integrations.seek} aria-valuetext={timestamp(time)} />
+        <span>{timestamp(time)} / {timestamp(duration)}</span>
+      </>}
+    </div>
   </div>;
 }
 

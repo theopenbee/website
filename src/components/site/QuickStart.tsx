@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Check, Copy, Download, FileCode2 } from "lucide-react";
 import type { SiteContent } from "@/i18n/content";
 import type { LatestRelease } from "@/lib/release";
@@ -25,7 +25,23 @@ interface InstallCommandProps {
   copy: QuickStartProps["copy"];
 }
 
+function copySelection(element: HTMLElement) {
+  const selection = window.getSelection();
+  if (!selection) return false;
+  const ranges = Array.from({ length: selection.rangeCount }, (_, i) => selection.getRangeAt(i));
+  try {
+    selection.selectAllChildren(element);
+    return document.execCommand("copy");
+  } catch {
+    return false;
+  } finally {
+    selection.removeAllRanges();
+    for (const range of ranges) selection.addRange(range);
+  }
+}
+
 function InstallCommand({ title, language, code, copy }: InstallCommandProps) {
+  const command = useRef<HTMLElement>(null);
   const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
   const copied = status === "copied";
 
@@ -40,7 +56,7 @@ function InstallCommand({ title, language, code, copy }: InstallCommandProps) {
       await navigator.clipboard.writeText(code);
       setStatus("copied");
     } catch {
-      setStatus("failed");
+      setStatus(command.current && copySelection(command.current) ? "copied" : "failed");
     }
   }
 
@@ -58,7 +74,7 @@ function InstallCommand({ title, language, code, copy }: InstallCommandProps) {
         <span>{copied ? copy.copiedLabel : copy.copyLabel}</span>
       </button>
     </div>
-    <pre tabIndex={0}><code>{code}</code></pre>
+    <pre tabIndex={0}><code ref={command}>{code}</code></pre>
     {status === "failed" && <p role="alert">{copy.copyFailed}</p>}
   </div>;
 }

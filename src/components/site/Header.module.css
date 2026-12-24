@@ -68,6 +68,7 @@
 .preview > span { padding: 14px; }
 
 @media (max-width: 759px) {
+  html:has(.nav[data-open="true"]) { overflow: hidden; }
   .header { grid-template-columns: 1fr auto auto; }
   .actions { grid-column: 2; grid-row: 1; }
   .actions .language, .nav[data-open="false"] { display: none; }
