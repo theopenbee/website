@@ -93,7 +93,6 @@ export interface SiteContent {
     description: string;
     primary: string;
     secondary: string;
-    meta: string[];
     demo: HeroDemo;
   };
   integrations: {
@@ -103,11 +102,11 @@ export interface SiteContent {
     detail: string;
     watch: string;
     seek: string;
-    labels: { pause: string; play: string; paused: string };
+    labels: { pause: string; play: string };
   };
   team: { examples: Record<string, string[]>; label: string; title: string; description: string; link: string };
   setup: { label: string; title: string; description: string; items: Step[] };
-  features: { title: string; description: string; items: Feature[] };
+  features: { title: string; description: string; selfHostNote: string; items: Feature[] };
   howItWorks: {
     title: string;
     description: string;
@@ -206,7 +205,6 @@ const en: SiteContent = {
     description: "into an always-on team. Send work from your desktop, browser or chat app.",
     primary: "Download OpenBee",
     secondary: "View on GitHub",
-    meta: ["macOS, Windows and Linux", "Open source under AGPL-3.0", "Your data stays on your machine"],
     demo: {
       label: "OpenBee demo with sample data",
       search: "Search",
@@ -306,7 +304,7 @@ const en: SiteContent = {
     detail: "Your workers run Claude Code, Codex, pi, OpenCode or oi on your own machine.",
     watch: "Watch the demo",
     seek: "Demo progress",
-    labels: { pause: "Pause", play: "Play", paused: "Motion paused" },
+    labels: { pause: "Pause", play: "Play" },
   },
   team: {
     label: "Meet the team",
@@ -335,6 +333,7 @@ const en: SiteContent = {
   features: {
     title: "A team that works where you already are",
     description: "Each worker is an agent CLI with its own job, folder and rules. Bee keeps them busy.",
+    selfHostNote: "Your data stays on your machine",
     items: [
       { icon: "chat", title: "Delegate by chatting", text: "Say what you need. A worker does it on your machine and replies in your chat app, or in its own chat on the desktop and web." },
       { icon: "workers", title: "Run several agents at once", text: "Each worker has its own engine, working folder and rules, so jobs run side by side." },
@@ -472,7 +471,6 @@ const zh: SiteContent = {
     description: "变成一支 7×24 小时在线的数字员工团队。在桌面应用、浏览器或聊天软件里就能派活。",
     primary: "下载 OpenBee",
     secondary: "在 GitHub 上查看",
-    meta: ["支持 macOS、Windows 和 Linux", "AGPL-3.0 开源", "数据留在你自己的机器上"],
     demo: {
       label: "OpenBee 演示（示例数据）",
       search: "搜索",
@@ -572,7 +570,7 @@ const zh: SiteContent = {
     detail: "员工在你的机器上运行 Claude Code、Codex、pi、OpenCode 或 oi。",
     watch: "观看演示",
     seek: "演示进度",
-    labels: { pause: "暂停", play: "播放", paused: "已暂停滚动" },
+    labels: { pause: "暂停", play: "播放" },
   },
   team: {
     label: "认识团队",
@@ -601,6 +599,7 @@ const zh: SiteContent = {
   features: {
     title: "一支就在你身边干活的团队",
     description: "每个员工都是一个 Agent CLI，有自己的职责、目录和规则，Bee 负责调度。",
+    selfHostNote: "数据留在你自己的机器上",
     items: [
       { icon: "chat", title: "聊天就能派活", text: "说出需求，员工在你的机器上完成，在聊天软件里直接回复，在桌面应用和网页里则在自己的对话里回复。" },
       { icon: "workers", title: "多个 Agent 同时干活", text: "每个员工有自己的引擎、工作目录和规则，任务可以并行推进。" },
