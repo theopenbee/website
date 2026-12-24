@@ -2,7 +2,6 @@
 import "@fontsource-variable/geist";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/jetbrains-mono";
-import "@/components/arc/foundation.css";
 import "@/styles/tokens.css";
 import "@/styles/global.css";
 import type { Locale, SiteContent } from "@/i18n/content";
@@ -21,7 +20,7 @@ const ogImage = new URL("/og.png?v=2", Astro.site);
 ---
 
 <!doctype html>
-<html lang={copy.lang} data-theme="light" data-accent="neutral">
+<html lang={copy.lang} data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

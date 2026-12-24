@@ -1,9 +1,44 @@
-.faq > div:first-child { padding: 0; max-width: none; align-items: start; }
-.faq > div:first-child > div:first-child { text-align: left; justify-items: start; }
-.faq h2 { font-size: 34px; letter-spacing: -.035em; }
-.faq > div:first-child > a { border-radius: var(--radius-control); box-shadow: none; }
+.faq { display: grid; align-items: start; gap: 32px; }
+.faq :is(h3, p, ul) { margin: 0; }
+.intro { display: grid; gap: 12px; }
+.intro h2 { font-weight: 500; line-height: var(--leading-display); }
+.faq p { color: var(--text-secondary); text-wrap: pretty; }
+.faq ul { padding: 0; list-style: none; border-top: 1px solid var(--border); }
+.faq li { border-bottom: 1px solid var(--border); }
+.faq button, .contact { display: flex; align-items: center; justify-content: space-between; gap: 16px; color: inherit; }
+.faq button {
+  width: 100%;
+  min-height: 64px;
+  padding: 16px 4px;
+  border: 0;
+  background: transparent;
+  font: 500 var(--text-base)/var(--leading-body) var(--font-body);
+  text-align: left;
+  cursor: pointer;
+}
+.faq svg { flex: none; color: var(--text-muted); }
+.faq button[aria-expanded="true"] svg { transform: rotate(45deg); color: inherit; }
+.answer { display: grid; grid-template-rows: 1fr; }
+.answer[aria-hidden="true"] { grid-template-rows: 0fr; visibility: hidden; }
+.answer > div { overflow: hidden; }
+.answer p { padding: 0 40px 20px 4px; line-height: 1.6; }
+.contact {
+  padding: 16px 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-decoration: none;
+}
+.contact span span { display: block; margin-top: 2px; color: var(--text-muted); font-weight: 400; }
+.contact:hover { background: var(--surface-muted); }
 @media (min-width: 880px) {
-  .faq > div:first-child { grid-template-columns: 1fr 2fr; gap: 24px 60px; }
+  .faq { grid-template-columns: 1fr 2fr; gap: 24px 60px; }
   .faq ul { grid-column: 2; grid-row: 1 / 4; }
 }
-@media (max-width: 639px) { .faq h2 { font-size: 28px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .answer { transition: grid-template-rows .28s var(--ease-standard), visibility .28s; }
+  .faq svg { transition: transform .28s var(--ease-standard); }
+  .contact { transition: background-color var(--duration-fast); }
+}

@@ -80,6 +80,8 @@ export interface SiteContent {
     getStarted: string;
     faq: string;
     docs: string;
+    openMenu: string;
+    closeMenu: string;
     switchLocale: Link;
     download: string;
   };
@@ -130,6 +132,8 @@ export interface SiteContent {
     tabsLabel: string;
     copyLabel: string;
     copiedLabel: string;
+    copyFailed: string;
+    terminal: string;
     desktopTab: string;
     serverTab: string;
     desktopIntro: string;
@@ -189,6 +193,8 @@ const en: SiteContent = {
     getStarted: "Get started",
     faq: "FAQ",
     docs: "Docs",
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
     switchLocale: { label: "中文", href: "/zh/" },
     download: "Download",
   },
@@ -366,6 +372,8 @@ const en: SiteContent = {
     tabsLabel: "Install options",
     copyLabel: "Copy code",
     copiedLabel: "Copied",
+    copyFailed: "Copy failed. Select the command and copy it manually.",
+    terminal: "Terminal",
     desktopTab: "Desktop app",
     serverTab: "Server",
     desktopIntro: "The server is built in, so this is all you install. Open the app, create the admin account, then install the engine for your CLI under Settings → Plugins → Marketplace.",
@@ -451,6 +459,8 @@ const zh: SiteContent = {
     getStarted: "快速开始",
     faq: "常见问题",
     docs: "文档",
+    openMenu: "打开菜单",
+    closeMenu: "关闭菜单",
     switchLocale: { label: "English", href: "/" },
     download: "下载",
   },
@@ -628,6 +638,8 @@ const zh: SiteContent = {
     tabsLabel: "安装方式",
     copyLabel: "复制",
     copiedLabel: "已复制",
+    copyFailed: "复制失败，请选中命令手动复制。",
+    terminal: "终端",
     desktopTab: "桌面版",
     serverTab: "服务端",
     desktopIntro: "内置服务端，装这一个就够了。打开应用，创建管理员账号，然后在“设置 → 插件 → 插件市场”里安装你所用 CLI 对应的引擎。",

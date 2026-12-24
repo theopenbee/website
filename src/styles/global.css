@@ -23,6 +23,11 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+:where(a, button, [tabindex]):focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 2px;
+}
+
 ::selection {
   background: var(--accent-subtle);
 }
@@ -57,6 +62,7 @@ img {
 
 :root[data-theme="light"] {
   --background: #f8f8f6;
+  --accent-subtle: oklch(33% 0 0 / .1);
   --surface: #fcfcfc;
   --surface-muted: #f1f0ee;
   --foreground: #0a0a0a;
@@ -193,6 +199,7 @@ img {
   [data-loop]:not(.playing), [data-loop]:not(.playing) * { animation-play-state: paused !important; }
 }
 :root[data-theme="dark"] {
+  --accent-subtle: oklch(80% 0 0 / .13);
   --avatar-1: #f46378;
   --avatar-2: #08ad84;
   --avatar-3: #de902c;

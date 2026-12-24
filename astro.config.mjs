@@ -23,7 +23,6 @@ export default defineConfig({
         "@fontsource-variable/jetbrains-mono",
         "@fontsource/noto-sans-sc/400.css",
         "@fontsource/noto-sans-sc/500.css",
-        "./src/components/arc/foundation.css",
         "./src/styles/tokens.css",
         "./src/styles/docs.css",
       ],
