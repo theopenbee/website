@@ -20,7 +20,7 @@ function External({ href, children }: { href: string; children: string }) {
 
 export function QuickStart({ copy, release }: QuickStartProps) {
   return <section id="get-started" className="section" aria-labelledby="get-started-title">
-    <div className="section-head">
+    <div className="section-head" data-reveal>
       <h2 id="get-started-title" className="section-title">{copy.title}</h2>
       <p className="section-description">{copy.description}</p>
     </div>

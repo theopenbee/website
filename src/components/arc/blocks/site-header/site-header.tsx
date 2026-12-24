@@ -13,6 +13,7 @@ import styles from "./site-header.module.css";
 export type SiteHeaderVariant = "simple" | "centered" | "mega";
 
 export interface SiteHeaderLink {
+  onPreview?: () => void;
   label: string;
   description?: string;
   icon?: ReactNode;
@@ -20,6 +21,7 @@ export interface SiteHeaderLink {
 }
 
 export interface SiteHeaderFeature {
+  media?: ReactNode;
   title: string;
   description?: string;
   href?: string;
@@ -407,13 +409,14 @@ export const SiteHeader = forwardRef<HTMLElement, SiteHeaderProps>(function Site
               <div className={styles.faceGrid} data-featured={openItem.feature ? "" : undefined}>
                 <ul className={styles.panelLinks}>
                   {openItem.links.map(link => <li key={link.label}>
-                    <Destination link={link} className={styles.panelLink} data-panel-link="" onChoose={() => choose({ label: link.label, href: link.href, section: openItem.value }, openItem.value)}>
+                    <Destination link={link} className={styles.panelLink} data-panel-link="" onPointerEnter={link.onPreview} onFocus={link.onPreview} onChoose={() => choose({ label: link.label, href: link.href, section: openItem.value }, openItem.value)}>
                       {link.icon && <span className={styles.panelIcon}>{link.icon}</span>}
                       <span className={styles.panelText}><span>{link.label}</span>{link.description && <span>{link.description}</span>}</span>
                     </Destination>
                   </li>)}
                 </ul>
                 {openItem.feature && <Destination link={{ label: openItem.feature.title, href: openItem.feature.href }} className={styles.feature} data-panel-link="" onChoose={() => choose({ label: openItem.feature!.title, href: openItem.feature!.href, section: openItem.value }, openItem.value)}>
+                  {openItem.feature.media}
                   {openItem.feature.image && <span className={styles.featureImage}><img src={openItem.feature.image.src} alt={openItem.feature.image.alt} loading="lazy" /></span>}
                   <span className={styles.featureTitle}>{openItem.feature.title}<ArrowRight size={14} strokeWidth={2} aria-hidden="true" /></span>
                   {openItem.feature.description && <span className={styles.featureText}>{openItem.feature.description}</span>}

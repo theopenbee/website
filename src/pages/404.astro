@@ -1,6 +1,6 @@
 ---
 import Footer from "@/components/site/Footer";
-import Header from "@/components/site/Header";
+import Header, { headerContent } from "@/components/site/Header";
 import { content, localePath } from "@/i18n/content";
 import Base from "@/layouts/Base.astro";
 
@@ -10,7 +10,7 @@ const year = new Date().getFullYear();
 ---
 
 <Base locale="en" noindex copy={{ ...copy, meta: { ...copy.meta, title: `${copy.notFound.title} | OpenBee` } }}>
-  <Header client:load locale="en" nav={copy.nav} />
+  <Header client:load locale="en" {...headerContent(copy)} />
   <main id="main" class="section not-found">
     <h1 class="section-title">{copy.notFound.title}</h1>
     <p class="section-description">{copy.notFound.description}</p>

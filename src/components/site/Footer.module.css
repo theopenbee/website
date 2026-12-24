@@ -1,2 +1,13 @@
-.footer { --footer-pad: max(var(--space-6), calc((100% - 1152px) / 2)); }
+footer.footer {
+  width: min(calc(100% - 2 * var(--page-gutter)), calc(var(--page-max) - 2 * var(--page-gutter)));
+  margin: var(--section-gap) auto 0;
+  --footer-pad: 0;
+  padding-top: 40px;
+  position: relative;
+}
+.footer::before { content: ""; position: absolute; top: 0; left: 0; height: 1px; width: 8px; background: var(--foreground); }
 .mark { display: block; width: 24px; height: 24px; }
+@media (min-width: 840px) {
+  .footer > div:first-child { grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 32px; }
+  .footer > div:first-child > div:first-child { border-right: 1px solid var(--border); padding-right: 32px; }
+}

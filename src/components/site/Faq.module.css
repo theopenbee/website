@@ -1,0 +1,9 @@
+.faq > div:first-child { padding: 0; max-width: none; align-items: start; }
+.faq > div:first-child > div:first-child { text-align: left; justify-items: start; }
+.faq h2 { font-size: 34px; letter-spacing: -.035em; }
+.faq > div:first-child > a { border-radius: var(--radius-control); box-shadow: none; }
+@media (min-width: 880px) {
+  .faq > div:first-child { grid-template-columns: 1fr 2fr; gap: 24px 60px; }
+  .faq ul { grid-column: 2; grid-row: 1 / 4; }
+}
+@media (max-width: 639px) { .faq h2 { font-size: 28px; } }

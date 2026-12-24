@@ -1,0 +1,65 @@
+.face {
+  display: block;
+  flex: none;
+}
+
+.xs {
+  width: 20px;
+  height: 20px;
+}
+
+.sm {
+  width: 28px;
+  height: 28px;
+}
+
+.md {
+  width: 36px;
+  height: 36px;
+}
+
+.antennae {
+  transform-origin: 50% 30%;
+}
+
+.eyes {
+  transform-origin: 50% 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .face[data-expression="idle"] .eyes {
+    animation: blink 5.4s ease-in-out var(--phase) infinite;
+  }
+
+  .face[data-expression="working"] {
+    animation: lean 1.28s ease-in-out var(--phase) infinite;
+  }
+
+  .face[data-expression="working"] .eyes {
+    animation: glance 1.28s ease-in-out var(--phase) infinite;
+  }
+
+  .face[data-expression="working"] .antennae {
+    animation: flick .64s ease-in-out var(--phase) infinite;
+  }
+}
+
+@keyframes blink {
+  0%, 94%, 98%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(.12); }
+}
+
+@keyframes lean {
+  0%, 100% { transform: translate(-2%, 1%) rotate(-2deg); }
+  50% { transform: translate(2%, -3%) rotate(5deg); }
+}
+
+@keyframes glance {
+  0%, 100% { transform: translateX(-4px); }
+  50% { transform: translateX(7px); }
+}
+
+@keyframes flick {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.18, .75); }
+}
