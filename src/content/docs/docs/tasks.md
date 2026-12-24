@@ -26,7 +26,7 @@ The desktop app and the web console show each step a worker or the Bee took: its
 
 | When | Where |
 | --- | --- |
-| Running | **View process** next to "Working" at the bottom of the chat; it updates every 2 seconds |
+| Running | **View process** next to "Working" or "Thinking" at the bottom of the chat, or on the **Current run** card in the worker's profile; it updates every 2 seconds |
 | Finished | Hover a worker or Bee reply and click **View process** next to its time |
 | Handed off by Bee | The status row at the bottom of the handoff card |
 | Failed or cancelled | **View process** on the notice |
@@ -49,5 +49,5 @@ The desktop app and the web console show each step a worker or the Bee took: its
 | --- | --- |
 | Stop the current work | **Stop** in the worker's chat, or `/stop <worker>` |
 | Cancel a scheduled task | `/cancel`, or tell Bee: "Cancel the daily commit summary." In Lark / Feishu, a new scheduled task comes with a **Cancel task** button. |
-| See scheduled tasks | Ask Bee: "Which recurring tasks do I have?" |
+| See scheduled tasks | In the desktop app or web console, open the worker's profile: **Scheduled tasks** shows each one with its next and latest run. Anywhere, ask Bee: "Which recurring tasks do I have?" |
 | Start over | **New conversation** or `/clear`. Scheduled tasks are kept. |

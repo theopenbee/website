@@ -1,12 +1,12 @@
 
-.tabs { display: grid; gap: var(--space-6); }
-.panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-10); padding-top: var(--space-2); }
-.column { display: grid; align-content: start; gap: var(--space-4); min-width: 0; }
+.tabs { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+.panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--grid-gap); padding-top: var(--space-2); }
+.column { padding: var(--card-padding); border-radius: var(--radius-panel); background: var(--surface-muted); display: grid; align-content: start; gap: var(--space-4); min-width: 0; }
 .lead { margin: 0; color: var(--text-secondary); font-size: var(--text-base); text-wrap: pretty; }
 .subtitle { margin: 0; font-family: var(--font-display); font-size: var(--text-lg); font-weight: 500; letter-spacing: var(--tracking-body); }
 .note { margin: 0; color: var(--text-secondary); font-size: var(--text-sm); text-wrap: pretty; }
 
-.downloads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; padding: 0; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-panel); list-style: none; }
+.downloads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; padding: 0; overflow: hidden; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-inset); list-style: none; }
 .downloads li { min-width: 0; border-bottom: 1px solid var(--border-subtle); }
 .downloads li:nth-child(odd) { border-right: 1px solid var(--border-subtle); }
 .downloads li:nth-last-child(-n + 2) { border-bottom: 0; }
@@ -29,7 +29,7 @@
   .panel, .talk { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
 }
 
-@media (max-width: 520px) {
+@media (max-width: 570px), (min-width: 861px) and (max-width: 1100px) {
   .downloads { grid-template-columns: minmax(0, 1fr); }
   .downloads li:nth-child(odd) { border-right: 0; }
   .downloads li:nth-last-child(2) { border-bottom: 1px solid var(--border-subtle); }
@@ -38,3 +38,35 @@
 @media (prefers-reduced-motion: reduce) {
   .download, .link { transition: none; }
 }
+
+.tabs [role="tabpanel"] { margin-top: 16px; color: var(--text-secondary); font-size: var(--text-sm); }
+.choices { display: flex; gap: 4px; padding: 4px; border: 1px solid var(--border); border-radius: var(--radius-control); background: var(--surface-muted); }
+.tabs button { cursor: pointer; color: var(--text-muted); min-height: var(--control-height-sm); padding-inline: 12px; border: 0; background: none; font: 500 var(--text-sm)/var(--leading-body) var(--font-body); }
+.choices button { min-width: 5.5rem; border-radius: var(--radius-inset); }
+.choices button:hover { color: var(--foreground); }
+.choices button[aria-selected="true"] { background: var(--surface); color: var(--foreground); box-shadow: inset 0 0 0 1px var(--border), var(--shadow-resting); }
+.command { container-type: inline-size; min-width: 0; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-panel); background: var(--surface); color: var(--foreground); }
+.toolbar { display: flex; align-items: center; gap: 8px; padding: 8px 12px 8px 16px; background: var(--surface-raised); border-bottom: 1px solid var(--border-subtle); font-weight: 500; }
+.toolbar > svg { color: var(--text-muted); }
+.language { color: var(--text-muted); font: 400 var(--text-xs) var(--font-mono); }
+.language::before { content: "·"; color: var(--border-strong); margin-right: 8px; }
+.toolbar button { display: flex; margin-left: auto; align-items: center; justify-content: center; gap: 8px; color: var(--foreground); border: 1px solid var(--border); border-radius: var(--radius-pill); background: var(--surface); }
+.toolbar button:hover { background: var(--surface-muted); }
+.command pre { margin: 0; overflow-x: auto; padding: 20px; font: var(--text-sm)/1.7 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+.command pre:focus-visible, .download:focus-visible { outline-offset: -3px; }
+.command code { font: inherit; }
+.command p { margin: 0; padding: 0 16px 16px; color: var(--danger); }
+@container (max-width: 340px) {
+  .toolbar { padding-left: 12px; }
+  .toolbar button { width: var(--control-height-sm); padding: 0; }
+  .toolbar button span { display: none; }
+  .command pre { padding: 16px; font-size: var(--text-xs); }
+}
+@container (max-width: 250px) {
+  .language { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tabs button { transition: color var(--duration-fast), background-color var(--duration-fast), box-shadow var(--duration-fast); }
+  .tabs [role="tabpanel"] { animation: appear .24s var(--ease-standard); }
+}
+@keyframes appear { from { opacity: 0; transform: translateY(4px); } }

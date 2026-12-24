@@ -1,107 +1,161 @@
 ---
-import { CalendarClock, HardDrive, MessagesSquare, MonitorSmartphone, Puzzle, UsersRound } from "lucide-react";
+import { ArrowRight, CalendarClock, CircleCheck, Folder, HardDrive, Monitor, Server } from "lucide-react";
 import type { SiteContent } from "@/i18n/content";
+import AppAvatar from "./AppAvatar";
 
-interface Props {
-  features: SiteContent["features"];
-}
-
-const { features } = Astro.props;
-const icons = { chat: MessagesSquare, workers: UsersRound, schedule: CalendarClock, anywhere: MonitorSmartphone, selfhost: HardDrive, plugins: Puzzle };
+interface Props { copy: SiteContent }
+const { copy } = Astro.props;
+const { features, nav, getStarted } = copy;
+const { demo } = copy.hero;
+const { sample } = copy.howItWorks;
+const workers = demo.workers.slice(0, 3);
+const channels = ["Lark", "DingTalk", "WeCom", "WeChat", "Telegram", "Discord", "Linear"];
+const engines = [["Claude Code", "claude-code"], ["Codex", "codex"], ["pi", "pi"], ["OpenCode", "opencode"], ["oi", "oi"]];
 ---
 
 <section id="features" class="section" aria-labelledby="features-title">
-  <div class="section-head">
+  <div class="section-head" data-reveal>
+    <p class="section-label">{nav.features}</p>
     <h2 id="features-title" class="section-title">{features.title}</h2>
     <p class="section-description">{features.description}</p>
   </div>
-  <ul class="grid">
-    {features.items.map(item => {
-      const Icon = icons[item.icon];
-      return (
-        <li class="item">
-          <Icon size={22} strokeWidth={1.5} aria-hidden="true" />
-          <h3>{item.title}</h3>
-          <p>{item.text}</p>
-        </li>
-      );
-    })}
-  </ul>
+  <div class="grid">
+    {features.items.map(({ icon, title, text }) => (
+      <article class="card" data-reveal>
+        <h3 class="card-title">{title}</h3>
+        <p class="card-copy">{text}</p>
+        <div class="stage" data-loop>
+          {icon === "chat" && <>
+            <div class="snippet">
+              <div class="sender"><AppAvatar size="xs" /><b>{demo.beeName}</b><small>{demo.bee[2].time}</small></div>
+              {demo.bee[2].text}
+            </div>
+            <div class="snippet tasks">
+              {workers.map((worker, index) => (
+                <div class="task" style={`--i:${index}`}>
+                  <CircleCheck size={16} strokeWidth={2} />
+                  <span>{worker.messages[0].text}</span>
+                </div>
+              ))}
+            </div>
+          </>}
+          {icon === "workers" && <div class="snippet">
+            {workers.map((worker, index) => (
+              <div class="person" style={`--i:${index}`}>
+                <AppAvatar workerId={worker.id} status="working" />
+                <div><b>{worker.name}</b><small>{worker.engine}</small></div>
+                <i></i>
+              </div>
+            ))}
+          </div>}
+          {icon === "schedule" && <div class="snippet report">
+            <div class="sender"><CalendarClock size={16} /><b>{workers[2].description}</b><small>{demo.recurring}</small></div>
+            <div class="sender"><code>{demo.bee.at(-1)?.handoff?.cron}</code></div>
+            <div class="bars">
+              {[52, 34, 68, 43, 78, 49, 82, 62, 76, 95].map((n, i) => <i style={`--i:${i};height:${n}%`}></i>)}
+            </div>
+          </div>}
+          {icon === "anywhere" && <div class="snippet channels">
+            <div class="logos">
+              {channels.map((name, i) => (
+                <img width="22" height="22" style={`--i:${i}`} src={`/logos/${name.toLowerCase()}.svg`} alt={name} />
+              ))}
+            </div>
+            <div class="conversation">
+              <p>{sample.request}</p>
+              <div class="sender"><AppAvatar workerId="maya" size="sm" /><span>{sample.result}</span></div>
+            </div>
+          </div>}
+          {icon === "selfhost" && <div class="machines">
+            <div class="snippet">
+              <div class="sender"><HardDrive size={18} /><b>~/.openbee</b></div>
+              <div class="snippet-row"><Monitor size={18} />{getStarted.desktopTab}<small>localhost:19876</small></div>
+              <div class="snippet-row"><Server size={18} />{getStarted.serverTab}<small>openbee server -d</small></div>
+            </div>
+            <div class="snippet sender"><Folder size={18} />{features.selfHostNote}</div>
+          </div>}
+          {icon === "plugins" && <div class="snippet plugins">
+            {engines.map(([name, id], index) => (
+              <div class="snippet-row" style={`--i:${index}`}>
+                <img width="20" height="20" src={`/logos/${id}.svg`} alt="" />
+                <b>{name}</b>
+                <ArrowRight size={16} />
+                <i></i>
+              </div>
+            ))}
+          </div>}
+        </div>
+      </article>
+    ))}
+  </div>
 </section>
 
 <style>
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    margin: 0;
-    padding: 0;
-    border-top: 1px solid var(--border);
-    list-style: none;
+  .grid { display: grid; gap: var(--grid-gap); }
+  .card { display: flex; flex-direction: column; min-width: 0; padding: var(--card-padding) var(--card-padding) 0; }
+  .stage { height: 222px; margin-top: auto; padding-top: 32px; }
+  .snippet { padding: 12px 14px; font-size: 12.5px; }
+  .sender, .task, .person, .logos, .bars { display: flex; gap: 8px; align-items: center; }
+  .sender { margin-bottom: 5px; }
+  .tasks { margin-top: 8px; min-height: 175px; }
+  .task { margin-bottom: 10px; }
+  .task :global(svg) { flex: none; color: var(--avatar-2); }
+  .person { position: relative; padding: 12px 0 16px; }
+  .person div { min-width: 0; display: grid; }
+  .person i { flex: 1; height: 4px; margin-left: 12px; background: var(--surface-muted); border-radius: var(--radius-pill); overflow: hidden; }
+  .person i::after { display: block; content: ""; height: 100%; background: var(--avatar-6); transform-origin: left; }
+  .person:nth-child(2) i::after { background: var(--avatar-8); }
+  .person:nth-child(3) i::after { background: var(--avatar-7); }
+  .report .sender { justify-content: flex-start; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+  .report small, .report code { margin-left: auto; }
+  .report code { color: var(--text-secondary); font-size: 11px; }
+  .bars { height: 162px; align-items: flex-end; gap: 2%; }
+  .bars i { flex: 1; transform-origin: bottom; background: color-mix(in srgb, var(--avatar-6) 65%, var(--surface)); border-radius: var(--radius-inset) var(--radius-inset) 0 0; }
+  .logos { justify-content: space-evenly; gap: 0; padding: 8px 0 16px; border-bottom: 1px solid var(--border); }
+  .logos img, .plugins img { object-fit: contain; }
+  .conversation { min-height: 205px; display: flex; flex-direction: column; gap: 12px; padding-top: 16px; }
+  .conversation p { margin: 0; align-self: end; padding: 8px 12px; background: var(--foreground); color: var(--surface); border-radius: var(--radius-inset); }
+  .conversation .sender { align-items: flex-start; }
+  .machines { display: flex; min-height: 270px; padding: 24px; flex-direction: column; background: linear-gradient(135deg, color-mix(in srgb, var(--avatar-7) 14%, var(--surface)), var(--surface-muted)); border-radius: var(--radius-inset); }
+  .machines .sender:last-child { align-self: flex-end; margin-top: 12px; }
+  .plugins .snippet-row :global(svg) { margin-left: auto; color: var(--text-muted); }
+  .plugins i { display: block; width: 26px; height: 16px; background: var(--avatar-2); border-radius: var(--radius-pill); padding: 2px; }
+  .plugins i::before { content: ""; display: block; width: 12px; height: 12px; transform: translateX(10px); border-radius: var(--radius-pill); background: var(--neutral-0); }
+  :global([data-theme="dark"]) .plugins img, :global([data-theme="dark"]) .logos img { filter: invert(1); }
+  @media (min-width: 640px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .stage { height: 290px; }
+    .person { padding-block: 20px; }
+    .plugins .snippet-row { padding-block: 14px; }
+    .bars { height: 200px; }
   }
-
-  .item {
-    display: grid;
-    align-content: start;
-    gap: var(--space-2);
-    min-width: 0;
-    padding: var(--space-8) var(--space-8) var(--space-10) 0;
-    border-bottom: 1px solid var(--border-subtle);
+  @media (max-width: 639px) {
+    .stage { height: 255px; }
+    .person { padding-block: 11px; }
+    .plugins .snippet-row { padding-block: 9px; }
+    .logos { padding: 4px 0 8px; }
+    .conversation { padding-top: 10px; gap: 8px; }
+    .machines .sender:last-child { margin-top: 8px; }
   }
-
-  .item:not(:nth-child(3n + 1)) {
-    padding-left: var(--space-8);
-    border-left: 1px solid var(--border-subtle);
+  @media (max-width: 820px) {
+    .machines { padding: 10px; }
+    .snippet { padding: 10px; }
+    .snippet-row { flex-wrap: wrap; }
+    .report small { display: none; }
   }
-
-  .item :global(svg) {
-    margin-bottom: var(--space-3);
-    color: var(--accent);
+  @media (prefers-reduced-motion: no-preference) {
+    .task :global(svg), .conversation > *, .machines .sender:last-child { animation: show 6s ease calc(var(--i, 1) * .54s) infinite both; }
+    .conversation .sender { animation-delay: 1.8s; }
+    .person i::after { animation: progress 5s ease calc(var(--i) * .6s) infinite both; }
+    .bars i { animation: grow 5s var(--ease-standard) calc(var(--i) * .11s) infinite both; }
+    .logos img { animation: pulse 4s ease calc(var(--i) * .3s) infinite; }
+    .plugins i { animation: switch 5s ease calc(var(--i) * .45s) infinite both; }
+    .plugins i::before { animation: slide 5s ease calc(var(--i) * .45s) infinite both; }
   }
-
-  .item h3 {
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: var(--text-lg);
-    font-weight: 500;
-    letter-spacing: var(--tracking-body);
-  }
-
-  .item p {
-    margin: 0;
-    color: var(--text-secondary);
-    font-size: var(--text-sm);
-    text-wrap: pretty;
-  }
-
-  @media (max-width: 860px) {
-    .grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .item:not(:nth-child(3n + 1)) {
-      padding-left: 0;
-      border-left: 0;
-    }
-
-    .item:nth-child(even) {
-      padding-left: var(--space-6);
-      border-left: 1px solid var(--border-subtle);
-    }
-
-    .item {
-      padding-right: var(--space-6);
-    }
-  }
-
-  @media (max-width: 560px) {
-    .grid {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    .item,
-    .item:nth-child(even) {
-      padding: var(--space-6) 0;
-      border-left: 0;
-    }
-  }
+  @keyframes show { 0%, 95%, 100% { opacity: 0; transform: translateY(6px); } 12%, 74% { opacity: 1; transform: none; } }
+  @keyframes progress { 0%, 100% { transform: scaleX(.08); } 40% { transform: scaleX(.65); } 72%, 90% { transform: scaleX(1); } }
+  @keyframes grow { 0%, 100% { transform: scaleY(.32); } 20%, 72% { transform: scaleY(1); } }
+  @keyframes pulse { 12% { transform: translateY(-4px) scale(1.18); } 0%, 24% { transform: none; } }
+  @keyframes switch { 0%, 10%, 95%, 100% { background: var(--border-strong); } 18%, 85% { background: var(--avatar-2); } }
+  @keyframes slide { 0%, 10%, 95%, 100% { transform: none; } 18%, 85% { transform: translateX(10px); } }
 </style>

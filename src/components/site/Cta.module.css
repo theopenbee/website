@@ -1,0 +1,6 @@
+.cta { padding-top: 40px; align-items: center; }
+.cta h2 { max-width: 18ch; margin-bottom: 16px; }
+.cta h2:lang(zh) { max-width: 10em; }
+@media (min-width: 900px) {
+  .cta { padding-top: 56px; grid-template-columns: 1fr auto; }
+}
