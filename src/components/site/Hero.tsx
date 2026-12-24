@@ -1,4 +1,3 @@
-import { HeroContent } from "@/components/arc/blocks/hero-section/hero-content";
 import { REPO_URL } from "@/i18n/content";
 import type { SiteContent } from "@/i18n/content";
 import { HeroDemo } from "./HeroDemo";
@@ -10,17 +9,18 @@ interface HeroProps {
 }
 
 export function Hero({ hero, downloadHref }: HeroProps) {
-  return <HeroContent
-    layout="centered"
-    className={styles.hero}
-    title={hero.title}
-    description={hero.description}
-    primaryAction={{ label: hero.primary, href: downloadHref }}
-    secondaryAction={{ label: hero.secondary, href: REPO_URL, external: true }}
-    install={[{ label: hero.installLabel, command: "npm install -g @theopenbee/cli" }]}
-    meta={hero.meta}
-    media={<div className={styles.frame}><HeroDemo copy={hero.demo} /></div>}
-  />;
+  return <header className={`wrap ${styles.hero}`}>
+    <div className={styles.brand}><b>{hero.brand}</b><span>{hero.tagline}</span></div>
+    <div className="split">
+      <h1 className="display">{hero.title}</h1>
+      <p className="lede"><strong>{hero.lead}</strong> {hero.description}</p>
+      <div className={`pills ${styles.actions}`} data-hero-actions>
+        <a className="pill solid" href={downloadHref}>{hero.primary}</a>
+        <a className="pill" href={REPO_URL} target="_blank" rel="noopener noreferrer">{hero.secondary}</a>
+      </div>
+    </div>
+    <div className={styles.frame} id="demo"><HeroDemo copy={hero.demo} /></div>
+  </header>;
 }
 
 export default Hero;

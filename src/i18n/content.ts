@@ -43,12 +43,17 @@ export interface DemoWorker {
 export interface HeroDemo {
   label: string;
   search: string;
+  workersLabel: string;
   noResults: string;
   beeName: string;
   idle: string;
   working: string;
   placeholder: string;
-  hint: string;
+  thinking: string;
+  assigning: string;
+  replay: string;
+  pause: string;
+  resume: string;
   send: string;
   back: string;
   handedOffTo: string;
@@ -68,25 +73,40 @@ export interface SiteContent {
   meta: { title: string; description: string };
   skipLink: string;
   nav: {
+    product: string;
     label: string;
     features: string;
     howItWorks: string;
     getStarted: string;
     faq: string;
     docs: string;
+    openMenu: string;
+    closeMenu: string;
     switchLocale: Link;
     download: string;
   };
   hero: {
+    brand: string;
+    tagline: string;
     title: string;
+    lead: string;
     description: string;
     primary: string;
     secondary: string;
-    installLabel: string;
     meta: string[];
     demo: HeroDemo;
   };
-  integrations: { title: string; labels: { pause: string; play: string; paused: string } };
+  integrations: {
+    title: string;
+    lead: string;
+    description: string;
+    detail: string;
+    watch: string;
+    seek: string;
+    labels: { pause: string; play: string; paused: string };
+  };
+  team: { examples: Record<string, string[]>; label: string; title: string; description: string; link: string };
+  setup: { label: string; title: string; description: string; items: Step[] };
   features: { title: string; description: string; items: Feature[] };
   howItWorks: {
     title: string;
@@ -112,6 +132,8 @@ export interface SiteContent {
     tabsLabel: string;
     copyLabel: string;
     copiedLabel: string;
+    copyFailed: string;
+    terminal: string;
     desktopTab: string;
     serverTab: string;
     desktopIntro: string;
@@ -164,31 +186,41 @@ const en: SiteContent = {
   },
   skipLink: "Skip to content",
   nav: {
+    product: "Product",
     label: "Main",
     features: "Features",
     howItWorks: "How it works",
     getStarted: "Get started",
     faq: "FAQ",
     docs: "Docs",
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
     switchLocale: { label: "中文", href: "/zh/" },
     download: "Download",
   },
   hero: {
-    title: "Build reliable AI teams",
-    description: "OpenBee turns the agent CLI you already use into a team of always-on workers.",
+    brand: "OpenBee",
+    tagline: "Your open-source AI team",
+    title: "Build an AI team\nyou can rely on.",
+    lead: "OpenBee turns your agent CLI",
+    description: "into an always-on team. Send work from your desktop, browser or chat app.",
     primary: "Download OpenBee",
     secondary: "View on GitHub",
-    installLabel: "Install with Homebrew",
     meta: ["macOS, Windows and Linux", "Open source under AGPL-3.0", "Your data stays on your machine"],
     demo: {
       label: "OpenBee demo with sample data",
       search: "Search",
+      workersLabel: "All workers",
       noResults: "No workers found",
       beeName: "Bee",
       idle: "Idle",
       working: "Working",
       placeholder: "Message {name}",
-      hint: "Enter to send, Shift+Enter for a new line",
+      thinking: "Thinking",
+      assigning: "Assigning tasks",
+      replay: "Replay demo",
+      pause: "Pause demo",
+      resume: "Resume demo",
       send: "Send",
       back: "Back",
       handedOffTo: "Handed off to {name}",
@@ -200,7 +232,8 @@ const en: SiteContent = {
       workerReply: "Got it. I'm on it and will reply here when it's done.",
       handoffWorker: "maya",
       bee: [
-        { from: "you", time: "19:31", text: "Ship v0.4 by Friday: fix the login redirect bug, update the install guide for the desktop app, and send me a progress summary every evening." },
+        { from: "bee", time: "19:30", text: "Two things left for Friday’s v0.4 release. The login redirect still needs a fix, and the desktop install guide needs an update." },
+        { from: "you", time: "19:31", text: "Take care of both and send me a summary every evening." },
         { from: "bee", time: "19:32", text: "On it. I split the work across three workers." },
         { from: "bee", time: "19:32", handoff: { worker: "maya", task: "Fix the login redirect bug and add a regression test" } },
         { from: "bee", time: "19:32", handoff: { worker: "leo", task: "Update the install guide for the new desktop app" } },
@@ -267,8 +300,37 @@ const en: SiteContent = {
     },
   },
   integrations: {
-    title: "Works with your agent CLI and chat apps",
+    title: "Work with AI in your own tools.",
+    lead: "Message Bee from the chat app you already use.",
+    description: "Send a task in Lark, Telegram or Discord and get the result in the same conversation.",
+    detail: "Your workers run Claude Code, Codex, pi, OpenCode or oi on your own machine.",
+    watch: "Watch the demo",
+    seek: "Demo progress",
     labels: { pause: "Pause", play: "Play", paused: "Motion paused" },
+  },
+  team: {
+    label: "Meet the team",
+    examples: {
+      maya: ["Login redirect", "Return URL", "Regression test"],
+      leo: ["Install steps", "Desktop screenshots", "First launch"],
+      kai: ["PR #208", "3 comments", "No blockers"],
+      theo: ["macOS", "Windows", "Linux"],
+      finn: ["Migration v61", "Production data copy", "Test run"],
+      owen: ["CI cache", "Before · 9 min", "After · 4 min"],
+    },
+    title: "Give each worker a job.",
+    description: "Pick a worker to see an example of the work you can hand off and the reply you get back.",
+    link: "Create a worker",
+  },
+  setup: {
+    label: "Your setup",
+    title: "Choose where the work runs.",
+    description: "Each worker uses the tools, directory and instructions you give it.",
+    items: [
+      { title: "Your machine", text: "Keep conversations and task history on your computer or your server." },
+      { title: "Your tools", text: "Connect the CLI you already use. Each worker can use a different engine." },
+      { title: "Your rules", text: "Set instructions for each worker and choose its working directory." },
+    ],
   },
   features: {
     title: "A team that works where you already are",
@@ -310,6 +372,8 @@ const en: SiteContent = {
     tabsLabel: "Install options",
     copyLabel: "Copy code",
     copiedLabel: "Copied",
+    copyFailed: "Copy failed. Select the command and copy it manually.",
+    terminal: "Terminal",
     desktopTab: "Desktop app",
     serverTab: "Server",
     desktopIntro: "The server is built in, so this is all you install. Open the app, create the admin account, then install the engine for your CLI under Settings → Plugins → Marketplace.",
@@ -388,31 +452,41 @@ const zh: SiteContent = {
   },
   skipLink: "跳到正文",
   nav: {
+    product: "产品",
     label: "主导航",
     features: "功能",
     howItWorks: "工作方式",
     getStarted: "快速开始",
     faq: "常见问题",
     docs: "文档",
+    openMenu: "打开菜单",
+    closeMenu: "关闭菜单",
     switchLocale: { label: "English", href: "/" },
     download: "下载",
   },
   hero: {
-    title: "打造更可靠的 AI 团队",
-    description: "OpenBee 把你已经在用的 Agent CLI 变成一支 7×24 小时在线的数字员工团队。",
+    brand: "OpenBee",
+    tagline: "你的开源 AI 团队",
+    title: "打造更可靠的\nAI 团队。",
+    lead: "OpenBee 把你已经在用的 Agent CLI",
+    description: "变成一支 7×24 小时在线的数字员工团队。在桌面应用、浏览器或聊天软件里就能派活。",
     primary: "下载 OpenBee",
     secondary: "在 GitHub 上查看",
-    installLabel: "用 Homebrew 安装",
     meta: ["支持 macOS、Windows 和 Linux", "AGPL-3.0 开源", "数据留在你自己的机器上"],
     demo: {
       label: "OpenBee 演示（示例数据）",
       search: "搜索",
+      workersLabel: "全部员工",
       noResults: "没有找到员工",
       beeName: "Bee",
       idle: "空闲",
       working: "处理中",
       placeholder: "给 {name} 发消息",
-      hint: "回车发送，Shift+Enter 换行",
+      thinking: "思考中",
+      assigning: "正在分派任务",
+      replay: "重播演示",
+      pause: "暂停演示",
+      resume: "继续演示",
       send: "发送",
       back: "返回",
       handedOffTo: "已交给 {name}",
@@ -424,7 +498,8 @@ const zh: SiteContent = {
       workerReply: "收到，马上开始，做完在这里回复你。",
       handoffWorker: "maya",
       bee: [
-        { from: "you", time: "19:31", text: "周五前发布 v0.4：修复登录跳转的 bug，更新桌面版的安装指南，每天晚上给我发一份进度汇总。" },
+        { from: "bee", time: "19:30", text: "周五发布 v0.4，还差两件事。登录跳转的 bug 需要修复，桌面版的安装指南也要更新。" },
+        { from: "you", time: "19:31", text: "两件事都安排一下，每天晚上给我发一份进度汇总。" },
         { from: "bee", time: "19:32", text: "收到，我把活分给了三名员工。" },
         { from: "bee", time: "19:32", handoff: { worker: "maya", task: "修复登录跳转的 bug，并补一个回归测试" } },
         { from: "bee", time: "19:32", handoff: { worker: "leo", task: "更新新版桌面应用的安装指南" } },
@@ -491,8 +566,37 @@ const zh: SiteContent = {
     },
   },
   integrations: {
-    title: "接入你的 Agent CLI 和聊天软件",
+    title: "在熟悉的工具里，和 AI 一起工作。",
+    lead: "在常用的聊天软件里给 Bee 发消息。",
+    description: "从飞书、钉钉或微信派活，员工就会在同一个对话里回复结果。",
+    detail: "员工在你的机器上运行 Claude Code、Codex、pi、OpenCode 或 oi。",
+    watch: "观看演示",
+    seek: "演示进度",
     labels: { pause: "暂停", play: "播放", paused: "已暂停滚动" },
+  },
+  team: {
+    label: "认识团队",
+    examples: {
+      maya: ["登录跳转", "返回地址", "回归测试"],
+      leo: ["安装步骤", "桌面版截图", "首次启动"],
+      kai: ["PR #208", "3 条评论", "没有阻塞项"],
+      theo: ["macOS", "Windows", "Linux"],
+      finn: ["v61 迁移", "生产数据副本", "测试运行"],
+      owen: ["CI 缓存", "优化前 · 9 分钟", "优化后 · 4 分钟"],
+    },
+    title: "每位员工各司其职。",
+    description: "选一位员工，看看可以交给他们哪些任务，以及他们会怎样回复。",
+    link: "创建员工",
+  },
+  setup: {
+    label: "运行环境",
+    title: "由你决定员工在哪里工作。",
+    description: "每位员工都能配置自己的工具、工作目录和工作规则。",
+    items: [
+      { title: "自己的机器", text: "把对话和任务记录保存在自己的电脑或服务器上。" },
+      { title: "熟悉的工具", text: "接入正在使用的 CLI，不同员工可以使用不同的引擎。" },
+      { title: "各自的规则", text: "为每位员工写下工作要求，指定工作目录。" },
+    ],
   },
   features: {
     title: "一支就在你身边干活的团队",
@@ -534,6 +638,8 @@ const zh: SiteContent = {
     tabsLabel: "安装方式",
     copyLabel: "复制",
     copiedLabel: "已复制",
+    copyFailed: "复制失败，请选中命令手动复制。",
+    terminal: "终端",
     desktopTab: "桌面版",
     serverTab: "服务端",
     desktopIntro: "内置服务端，装这一个就够了。打开应用，创建管理员账号，然后在“设置 → 插件 → 插件市场”里安装你所用 CLI 对应的引擎。",

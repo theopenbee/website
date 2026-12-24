@@ -5,7 +5,7 @@ import styles from "./AppAvatar.module.css";
 const AVATAR_COLORS = 8;
 
 export type AppAvatarSize = "xs" | "sm" | "md";
-export type AppAvatarStatus = "idle" | "working";
+export type AppAvatarStatus = "idle" | "working" | "smile";
 
 function avatarHash(id: string) {
   let hash = 0x811c9dc5;

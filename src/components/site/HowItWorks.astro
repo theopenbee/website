@@ -1,234 +1,72 @@
 ---
-import { ArrowRight } from "lucide-react";
 import type { SiteContent } from "@/i18n/content";
-import { AppAvatar } from "./AppAvatar";
+import AppAvatar from "./AppAvatar";
 
-interface Props {
-  how: SiteContent["howItWorks"];
-}
-
-const { how } = Astro.props;
+interface Props { copy: SiteContent }
+const { copy } = Astro.props;
+const { howItWorks: how, nav } = copy;
 const { sample } = how;
-const workerId = "maya";
+const { demo } = copy.hero;
+const stages = [
+  { sender: sample.you, message: sample.request, worker: undefined, response: sample.reply, time: "19:31" },
+  { sender: sample.bee, message: sample.task, worker: "maya", response: sample.handoff, time: "19:32" },
+  { sender: sample.worker, message: sample.result, worker: "maya", response: sample.workerChat, time: sample.time },
+];
 ---
 
-<section id="how-it-works" class="section split" aria-labelledby="how-title">
-  <div class="copy">
-    <div class="section-head">
-      <h2 id="how-title" class="section-title">{how.title}</h2>
-      <p class="section-description">{how.description}</p>
-    </div>
-    <ol class="steps">
-      {how.steps.map((step, index) => (
-        <li>
-          <span class="number" aria-hidden="true">{index + 1}</span>
-          <div>
-            <h3>{step.title}</h3>
-            <p>{step.text}</p>
+<section id="how-it-works" class="section" aria-labelledby="how-title">
+  <div class="section-head" data-reveal>
+    <p class="section-label">{nav.howItWorks}</p>
+    <h2 id="how-title" class="section-title">{how.title}</h2>
+    <p class="section-description">{how.description}</p>
+  </div>
+  <ol>
+    {how.steps.map((step, index) => {
+      const stage = stages[index];
+      return (
+        <li class="card" data-reveal>
+          <div class="text">
+            <div class="sender"><AppAvatar workerId={stage.worker} size="sm" />{stage.sender}</div>
+            <h3 class="card-title">{step.title}</h3>
+            <p class="card-copy">{step.text}</p>
+          </div>
+          <div class="scene" data-loop>
+            <div class="snippet">
+              <small>{sample.label}</small>
+              <div class="snippet-row"><b>{stage.sender}</b><small>{stage.time}</small></div>
+              <p>{stage.message}</p>
+            </div>
+            <div class="snippet response">
+              <AppAvatar workerId={stage.worker} size="xs" />
+              <div><b>{stage.worker ? sample.worker : demo.beeName}</b><p>{stage.response}</p></div>
+            </div>
           </div>
         </li>
-      ))}
-    </ol>
-  </div>
-
-  <figure class="chat app-ui" aria-label={sample.label}>
-    <div class="group own">
-      <p class="bubble ink">{sample.request}</p>
-    </div>
-    <div class="group">
-      <span class="meta"><AppAvatar size="xs" /><span class="name">{sample.bee}</span></span>
-      <p class="bubble joined">{sample.reply}</p>
-      <div class="handoff">
-        <AppAvatar workerId={workerId} />
-        <span class="handoff-text">
-          <span class="handoff-title">{sample.handoff}<ArrowRight size={14} strokeWidth={1.75} aria-hidden="true" /></span>
-          <span class="handoff-task">{sample.task}</span>
-        </span>
-      </div>
-    </div>
-    <p class="switch">{sample.workerChat}</p>
-    <div class="group">
-      <span class="meta"><AppAvatar workerId={workerId} size="xs" /><span class="name">{sample.worker}</span><span class="time">{sample.time}</span></span>
-      <p class="bubble">{sample.result}</p>
-    </div>
-    <figcaption>{sample.label}</figcaption>
-  </figure>
+      );
+    })}
+  </ol>
 </section>
 
 <style>
-  .split {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-    align-items: center;
-    gap: var(--space-16);
+  ol { display: grid; gap: var(--grid-gap); padding: 0; margin: 0; list-style: none; }
+  li { display: grid; gap: 24px; min-width: 0; align-items: center; }
+  .text { padding: var(--card-padding); padding-bottom: 0; }
+  .sender { display: flex; align-items: center; gap: 8px; color: var(--text-secondary); font-size: 13px; margin-bottom: 20px; }
+  .scene { padding: 0 0 24px var(--card-padding); }
+  .snippet { padding: 16px; }
+  .snippet:first-child { border-top-right-radius: 0; border-bottom-right-radius: 0; padding-bottom: 32px; }
+  .snippet-row { border-bottom: 1px solid var(--border); margin-bottom: 10px; }
+  .scene p { margin: 0; }
+  .response { display: flex; gap: 10px; width: min(300px, 85%); position: relative; margin: -16px 24px 0 auto; }
+  .response p { margin-top: 4px; color: var(--text-secondary); }
+  @media (min-width: 768px) {
+    li { grid-template-columns: repeat(2, minmax(0, 1fr)); min-height: 312px; }
+    .text { padding: 32px; align-self: start; }
+    .scene { padding: 40px 0; }
+    .response { margin-right: 32px; }
   }
-
-  .copy {
-    display: grid;
-    gap: var(--space-10);
+  @media (prefers-reduced-motion: no-preference) {
+    .response { animation: pop .65s var(--ease-enter) .45s backwards; }
   }
-
-  .steps {
-    display: grid;
-    gap: var(--space-6);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .steps li {
-    display: grid;
-    grid-template-columns: 32px minmax(0, 1fr);
-    gap: var(--space-4);
-  }
-
-  .number {
-    display: grid;
-    width: 32px;
-    height: 32px;
-    place-items: center;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-pill);
-    color: var(--text-secondary);
-    font-size: var(--text-sm);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .steps h3 {
-    margin: 4px 0 var(--space-1);
-    font-family: var(--font-display);
-    font-size: var(--text-lg);
-    font-weight: 500;
-    letter-spacing: var(--tracking-body);
-  }
-
-  .steps p {
-    margin: 0;
-    color: var(--text-secondary);
-    font-size: var(--text-sm);
-    text-wrap: pretty;
-  }
-
-  .chat {
-    display: grid;
-    gap: var(--space-5);
-    margin: 0;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-surface);
-    padding: var(--space-8) var(--space-6) var(--space-6);
-    background: var(--background);
-    color: var(--foreground);
-    font-size: var(--text-sm);
-  }
-
-  .group {
-    display: flex;
-    min-width: 0;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-1);
-  }
-
-  .group.own {
-    align-items: flex-end;
-  }
-
-  .meta {
-    display: flex;
-    min-height: 20px;
-    align-items: center;
-    gap: var(--space-2);
-    margin-bottom: 2px;
-    font-size: var(--text-xs);
-  }
-
-  .name {
-    font-weight: 500;
-  }
-
-  .time {
-    color: var(--text-muted);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .switch {
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
-    margin: 0;
-    color: var(--text-muted);
-    font-size: var(--text-xs);
-  }
-
-  .switch::before,
-  .switch::after {
-    content: "";
-    flex: 1;
-    border-top: 1px solid var(--border);
-  }
-
-  .bubble {
-    max-width: 44ch;
-    margin: 0;
-    border-radius: var(--radius-bubble);
-    padding: var(--space-2) var(--space-3);
-    background: var(--surface-muted);
-    text-wrap: pretty;
-  }
-
-  .bubble.joined {
-    border-bottom-left-radius: var(--radius-bubble-join);
-  }
-
-  .bubble.ink {
-    background: var(--ink);
-    color: var(--on-ink);
-  }
-
-  .handoff {
-    display: flex;
-    width: 100%;
-    max-width: 28rem;
-    align-items: center;
-    gap: var(--space-3);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-panel);
-    padding: var(--space-3) var(--space-4) var(--space-3) var(--space-3);
-    background: var(--surface);
-  }
-
-  .handoff-text {
-    display: grid;
-    gap: 2px;
-    min-width: 0;
-  }
-
-  .handoff-title {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-1);
-    font-weight: 500;
-  }
-
-  .handoff-task {
-    color: var(--text-secondary);
-  }
-
-  figcaption {
-    color: var(--text-muted);
-    font-size: var(--text-xs);
-    text-align: center;
-  }
-
-  @media (max-width: 960px) {
-    .split {
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-12);
-    }
-  }
-
-  @media (max-width: 520px) {
-    .chat {
-      padding: var(--space-6) var(--space-4) var(--space-4);
-    }
-  }
+  @keyframes pop { from { opacity: 0; transform: translateY(12px) scale(.97); } }
 </style>

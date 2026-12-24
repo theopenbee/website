@@ -1,6 +1,6 @@
-import { CtaSection } from "@/components/arc/blocks/cta-section/cta-section";
 import { docsPath } from "@/i18n/content";
 import type { Locale, SiteContent } from "@/i18n/content";
+import styles from "./Cta.module.css";
 
 interface CtaProps {
   locale: Locale;
@@ -8,16 +8,15 @@ interface CtaProps {
   downloadHref: string;
 }
 
-export function Cta({ locale, cta, downloadHref }: CtaProps) {
-  return <CtaSection
-    variant="centered"
-    title={cta.title}
-    description={cta.description}
-    primaryAction={{ label: cta.primary, href: downloadHref }}
-    secondaryAction={{ label: cta.secondary, href: docsPath(locale) }}
-    note={cta.note}
-    faces={[]}
-  />;
+export default function Cta({ locale, cta, downloadHref }: CtaProps) {
+  return <section className={`section ${styles.cta}`}>
+    <div data-reveal>
+      <h2 className="display">{cta.title}</h2>
+      <p className="section-description">{cta.description}</p>
+    </div>
+    <div className="pills" data-reveal>
+      <a className="pill solid" href={downloadHref}>{cta.primary}</a>
+      <a className="pill" href={docsPath(locale)}>{cta.secondary}</a>
+    </div>
+  </section>;
 }
-
-export default Cta;
