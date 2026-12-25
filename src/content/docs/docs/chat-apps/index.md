@@ -1,6 +1,6 @@
 ---
 title: Chat apps
-description: Talk to Bee from Lark, DingTalk, WeCom, WeChat, Telegram, Discord or Linear.
+description: Talk to Bee from Lark, DingTalk, WeCom, WeChat, Telegram, Discord, Linear or GitHub.
 sidebar:
   label: Overview
 ---
@@ -16,6 +16,7 @@ Each chat app is a channel plugin. You can run several at once.
 | [Telegram](/docs/chat-apps/telegram/) | `telegram` | Direct messages and groups | A bot token from @BotFather |
 | [Discord](/docs/chat-apps/discord/) | `discord` | DMs, server @mentions | A bot with Message Content Intent |
 | [Linear](/docs/chat-apps/linear/) | `linear` | Labelled issues and their comments | A personal API key |
+| [GitHub](/docs/chat-apps/github/) | `github` | Issue and PR @mentions, labelled issues | A personal access token |
 
 ## Set up
 

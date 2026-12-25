@@ -61,6 +61,7 @@ export default defineConfig({
             "docs/chat-apps/telegram",
             "docs/chat-apps/discord",
             "docs/chat-apps/linear",
+            "docs/chat-apps/github",
           ],
         },
         {

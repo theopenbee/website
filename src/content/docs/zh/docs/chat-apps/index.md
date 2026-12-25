@@ -1,6 +1,6 @@
 ---
 title: 聊天平台
-description: 在飞书、钉钉、企业微信、微信、Telegram、Discord 或 Linear 里和 Bee 对话。
+description: 在飞书、钉钉、企业微信、微信、Telegram、Discord、Linear 或 GitHub 里和 Bee 对话。
 sidebar:
   label: 概览
 ---
@@ -16,6 +16,7 @@ sidebar:
 | [Telegram](/zh/docs/chat-apps/telegram/) | `telegram` | 私聊和群聊 | @BotFather 发的 Bot Token |
 | [Discord](/zh/docs/chat-apps/discord/) | `discord` | 私信、服务器里 @ 它 | 开启 Message Content Intent 的机器人 |
 | [Linear](/zh/docs/chat-apps/linear/) | `linear` | 带指定标签的 issue 及评论 | 个人 API Key |
+| [GitHub](/zh/docs/chat-apps/github/) | `github` | issue 和 PR 里的 @，带标签的 issue | 个人访问令牌 |
 
 ## 接入步骤
 
