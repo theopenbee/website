@@ -20,6 +20,7 @@ description: 引擎、聊天渠道和员工头像，在应用里或命令行中�
 | 渠道 | `telegram` | Telegram |
 | 渠道 | `discord` | Discord |
 | 渠道 | `linear` | Linear |
+| 渠道 | `github` | GitHub |
 | 头像 | `mfers` | 300 个 mfer，sartoshi 作品（CC0） |
 
 ## 在应用里管理

@@ -1,6 +1,6 @@
 ---
 title: 聊天平台
-description: 在飞书、钉钉、企业微信、微信、Telegram、Discord 或 Linear 里和 Bee 对话。
+description: 在飞书、钉钉、企业微信、微信、Telegram、Discord、Linear 或 GitHub 里和 Bee 对话。
 sidebar:
   label: 概览
 ---
@@ -16,6 +16,7 @@ sidebar:
 | [Telegram](/zh/docs/chat-apps/telegram/) | `telegram` | 私聊和群聊 | @BotFather 发的 Bot Token |
 | [Discord](/zh/docs/chat-apps/discord/) | `discord` | 私信、服务器里 @ 它 | 开启 Message Content Intent 的机器人 |
 | [Linear](/zh/docs/chat-apps/linear/) | `linear` | 带指定标签的 issue 及评论 | 个人 API Key |
+| [GitHub](/zh/docs/chat-apps/github/) | `github` | 允许的账号打了标签的 issue 和 PR | 个人访问令牌 |
 
 ## 接入步骤
 
@@ -28,5 +29,5 @@ sidebar:
 - 不需要 Webhook，也不需要公网地址。
 - **机器人名称** 填机器人的显示名称，群里的 @ 才会被去掉。
 - 群里每个成员和 Bee 都是各自独立的对话。
-- 谁能找到机器人由平台决定。Telegram 另有授权码，Discord 可以限定服务器。
+- 谁能找到机器人由平台决定。Telegram 另有授权码，Discord 可以限定服务器，GitHub 只认白名单里的账号。
 - 平台拒绝凭证时，插件会保持失败状态，直到你改好配置。

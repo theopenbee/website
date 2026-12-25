@@ -20,6 +20,7 @@ Engines, chat channels and worker avatars are plugins. A running OpenBee install
 | Channel | `telegram` | Telegram |
 | Channel | `discord` | Discord |
 | Channel | `linear` | Linear |
+| Channel | `github` | GitHub |
 | Avatars | `mfers` | 300 mfers by sartoshi (CC0) |
 
 ## From the app

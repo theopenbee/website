@@ -1,6 +1,6 @@
 ---
 title: Chat apps
-description: Talk to Bee from Lark, DingTalk, WeCom, WeChat, Telegram, Discord or Linear.
+description: Talk to Bee from Lark, DingTalk, WeCom, WeChat, Telegram, Discord, Linear or GitHub.
 sidebar:
   label: Overview
 ---
@@ -16,6 +16,7 @@ Each chat app is a channel plugin. You can run several at once.
 | [Telegram](/docs/chat-apps/telegram/) | `telegram` | Direct messages and groups | A bot token from @BotFather |
 | [Discord](/docs/chat-apps/discord/) | `discord` | DMs, server @mentions | A bot with Message Content Intent |
 | [Linear](/docs/chat-apps/linear/) | `linear` | Labelled issues and their comments | A personal API key |
+| [GitHub](/docs/chat-apps/github/) | `github` | Issues and PRs labelled by allowed accounts | A personal access token |
 
 ## Set up
 
@@ -28,5 +29,5 @@ Each chat app is a channel plugin. You can run several at once.
 - No webhook or public address is needed.
 - Set **Bot name** to the bot's display name, so OpenBee strips the @mention in groups.
 - In a group, each member has their own conversation with Bee.
-- The platform decides who can reach the bot. Telegram adds an auth code, Discord a server allow-list.
+- The platform decides who can reach the bot. Telegram adds an auth code, Discord a server allow-list, GitHub an account allow-list.
 - If the platform rejects the credentials, the plugin stays failed until you fix its settings.
