@@ -13,7 +13,6 @@ Engines, chat channels and worker avatars are plugins. A running OpenBee install
 | Engine | `codex` | Codex |
 | Engine | `pi` | pi |
 | Engine | `opencode` | OpenCode |
-| Engine | `oi` | oi |
 | Channel | `feishu` | Lark / Feishu |
 | Channel | `dingtalk` | DingTalk |
 | Channel | `wecom` | WeCom |
